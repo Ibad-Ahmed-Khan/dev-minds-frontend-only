@@ -7,13 +7,13 @@ import Link from "next/link";
 import "./projects.css";
 
 interface Project {
-  id: string;
+  _id: string;
   name: string;
   description: string;
   billing_rate: number;
   status: "active" | "completed" | "archived";
   created_by: {
-    id: string;
+    _id: string;
     name: string;
     email: string;
   };
@@ -21,7 +21,7 @@ interface Project {
 }
 
 interface User {
-  id: string;
+  _id: string;
   name: string;
   email: string;
   role: "admin" | "employee";
@@ -155,7 +155,7 @@ const ProjectsPage = () => {
       if (response.data.success) {
         setProjects(
           projects.map((project) =>
-            project.id === projectId
+            project._id === projectId
               ? { ...project, status: "archived" }
               : project
           )
@@ -277,8 +277,8 @@ const ProjectsPage = () => {
               <p>No projects found. Create your first project!</p>
             </div>
           ) : (
-            projects.map((project) => (
-              <div key={project.id} className="project-card">
+            projects.map((project, i) => (
+              <div key={i} className="project-card">
                 <div className="project-header">
                   <h3 className="project-name">{project.name}</h3>
                   <span
@@ -317,7 +317,7 @@ const ProjectsPage = () => {
 
                 <div className="project-actions">
                   <Link
-                    href={`/projects/${project.id}`}
+                    href={`/projects/${project._id}`}
                     className="action-btn view"
                   >
                     <span>👁️</span> View Details
@@ -326,7 +326,7 @@ const ProjectsPage = () => {
                   {user?.role === "admin" && project.status !== "archived" && (
                     <button
                       className="action-btn archive"
-                      onClick={() => handleArchiveProject(project.id)}
+                      onClick={() => handleArchiveProject(project._id)}
                     >
                       <span>🗑️</span> Archive
                     </button>

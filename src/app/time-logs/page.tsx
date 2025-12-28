@@ -562,7 +562,7 @@ export default function TimeLogsPage() {
     setActiveLog(foundLog);
   };
 
-  // Handle drag end - FIXED VERSION
+  // Handle drag end
   const handleDragEnd = async (event: DragEndEvent) => {
     const { active, over } = event;
 
@@ -695,10 +695,8 @@ export default function TimeLogsPage() {
     if (!confirm("Are you sure you want to delete this time log?")) {
       return;
     }
-
     try {
       const token = getToken();
-
       // Remove from UI first (optimistic update)
       const newColumns = columns.map((column) => ({
         ...column,

@@ -322,9 +322,9 @@ const Dashboard = () => {
             </div>
           ) : (
             <div className="projects-grid">
-              {projects.slice(0, 6).map((project) => (
+              {projects.slice(0, 6).map((project, index) => (
                 <div
-                  key={project.id}
+                  key={index}
                   className="project-card"
                   onClick={() => handleViewProject(project.id)}
                 >
@@ -403,8 +403,8 @@ const Dashboard = () => {
                       </option>
                       {projects
                         .filter((p) => p.status === "active")
-                        .map((project) => (
-                          <option key={project.id} value={project.id}>
+                        .map((project, index) => (
+                          <option key={index} value={project.id}>
                             {project.name} (
                             {formatCurrency(project.billing_rate)}/hr)
                           </option>
